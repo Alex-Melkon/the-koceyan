@@ -1144,7 +1144,9 @@ function placePending(){ PENDING.forEach(place); }
 function hydrate(root=document){
   root.querySelectorAll("img[data-src]").forEach(im=>{
     im._f = im.dataset.src; im._w = +im.dataset.w || 1400;
-    im.loading = im.closest("header") ? "eager" : "lazy";
+    // the big picture at the top of a project page is always on screen, so it loads straight away: left lazy, some
+    // browsers (Safari) never decided it was visible, since it has no size until it loads, and showed only its alt text
+    im.loading = im.closest("header, .proj-hero") ? "eager" : "lazy";
     im.decoding = "async";
     im.removeAttribute("data-src");
     PENDING.add(im); place(im);
